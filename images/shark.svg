@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
+<rect width="400" height="260" rx="24" fill="#07295f"/>
+<path d="M40 146c42-49 111-78 190-78 47 0 92 10 129 28l41-12-22 31c10 8 16 17 18 29-31-6-53-5-78 7-17 8-33 18-59 24-58 14-142 4-219-29z" fill="#b5d5ea"/>
+<path d="M205 69l23-46 24 44z" fill="#d9eef9"/>
+<path d="M95 162l-18 40 46-28z" fill="#d9eef9"/>
+<circle cx="108" cy="122" r="5" fill="#112"/>
+<text x="200" y="235" fill="white" font-family="Arial" font-size="28" text-anchor="middle">Shark</text>
+</svg>

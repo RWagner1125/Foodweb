@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
+<rect width="400" height="260" rx="24" fill="#0a3b88"/>
+<g fill="#9cecff">
+<ellipse cx="130" cy="120" rx="38" ry="28"/><ellipse cx="220" cy="145" rx="44" ry="32"/><ellipse cx="285" cy="100" rx="30" ry="22"/>
+</g>
+<g stroke="#d9fbff" stroke-width="4" stroke-linecap="round">
+<line x1="98" y1="94" x2="78" y2="62"/><line x1="140" y1="94" x2="154" y2="58"/>
+<line x1="188" y1="116" x2="166" y2="82"/><line x1="250" y1="117" x2="266" y2="80"/>
+<line x1="120" y1="144" x2="100" y2="182"/><line x1="220" y1="177" x2="210" y2="214"/><line x1="304" y1="124" x2="318" y2="160"/>
+</g>
+<text x="200" y="235" fill="white" font-family="Arial" font-size="28" text-anchor="middle">Zooplankton</text>
+</svg>

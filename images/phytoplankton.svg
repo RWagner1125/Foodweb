@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
+<rect width="400" height="260" rx="24" fill="#0d3e91"/>
+<circle cx="90" cy="130" r="48" fill="#7bf7b0"/>
+<circle cx="190" cy="88" r="36" fill="#65ffd2"/>
+<circle cx="245" cy="150" r="42" fill="#9dffbf"/>
+<circle cx="305" cy="92" r="28" fill="#7ee9ff"/>
+<g stroke="#dcfff2" stroke-width="4" opacity=".7">
+<line x1="90" y1="82" x2="90" y2="178"/><line x1="42" y1="130" x2="138" y2="130"/>
+<line x1="190" y1="52" x2="190" y2="124"/><line x1="154" y1="88" x2="226" y2="88"/>
+</g>
+<text x="200" y="235" fill="white" font-family="Arial" font-size="28" text-anchor="middle">Phytoplankton</text>
+</svg>

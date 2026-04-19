@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
+<rect width="400" height="260" rx="24" fill="#083170"/>
+<path d="M68 135c34-40 86-63 151-63 70 0 126 20 167 58-31 3-52 10-73 26-22 16-39 25-70 28-46 5-108-8-175-49z" fill="#7dd2ff"/>
+<path d="M63 135l-31-26v53z" fill="#a9ebff"/>
+<path d="M214 73l25-32 11 32z" fill="#b7f3ff"/>
+<path d="M217 186l25 30 10-31z" fill="#b7f3ff"/>
+<circle cx="118" cy="121" r="5" fill="#112"/>
+<text x="200" y="235" fill="white" font-family="Arial" font-size="28" text-anchor="middle">Tuna</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
+<rect width="400" height="260" rx="24" fill="#082f72"/>
+<g fill="#f7b2ff">
+<ellipse cx="115" cy="110" rx="42" ry="26"/><ellipse cx="212" cy="95" rx="30" ry="20"/><ellipse cx="285" cy="145" rx="40" ry="24"/><ellipse cx="200" cy="158" rx="50" ry="28"/>
+</g>
+<g stroke="#ffd9ff" stroke-width="4" stroke-linecap="round">
+<line x1="96" y1="92" x2="82" y2="70"/><line x1="133" y1="127" x2="149" y2="148"/>
+<line x1="202" y1="76" x2="195" y2="52"/><line x1="225" y1="108" x2="242" y2="126"/>
+<line x1="274" y1="128" x2="260" y2="106"/><line x1="306" y1="163" x2="320" y2="183"/>
+</g>
+<text x="200" y="235" fill="white" font-family="Arial" font-size="28" text-anchor="middle">Marine Bacteria</text>
+</svg>
