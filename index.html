@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oceanic Zone Food Web | Raymond Wagner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-whales">
+    <img src="images/whale-silhouette.svg" alt="" class="bg-whale whale-one" aria-hidden="true" />
+    <img src="images/dolphin-silhouette.svg" alt="" class="bg-whale dolphin-one" aria-hidden="true" />
+    <img src="images/whale-silhouette.svg" alt="" class="bg-whale whale-two" aria-hidden="true" />
+    <img src="images/dolphin-silhouette.svg" alt="" class="bg-whale dolphin-two" aria-hidden="true" />
+  </div>
+
+  <div class="bubbles" aria-hidden="true">
+    <span class="bubble bubble-1"></span>
+    <span class="bubble bubble-2"></span>
+    <span class="bubble bubble-3"></span>
+    <span class="bubble bubble-4"></span>
+    <span class="bubble bubble-5"></span>
+    <span class="bubble bubble-6"></span>
+    <span class="bubble bubble-7"></span>
+    <span class="bubble bubble-8"></span>
+    <span class="bubble bubble-9"></span>
+    <span class="bubble bubble-10"></span>
+    <span class="bubble bubble-11"></span>
+    <span class="bubble bubble-12"></span>
+  </div>
+
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">Interactive Ecosystems Website Project</p>
+      <h1>Oceanic Zone Food Web</h1>
+      <p class="subtitle">
+        This interactive diagram shows how energy moves through an oceanic zone food web.
+        Hover over the organism images to see their role and hover over the connecting lines
+        to see the feeding relationship between linked organisms.
+      </p>
+
+      <div class="name-banner">
+        <span><strong>Student:</strong> Raymond Wagner</span>
+        <span><strong>GitHub:</strong> RayWag8026</span>
+      </div>
+    </header>
+
+    <section class="overview-grid">
+      <article class="panel">
+        <h2>Ecosystem</h2>
+        <p>
+          The oceanic zone is the open ocean beyond the shoreline. Organisms in this ecosystem
+          depend on one another for energy transfer, survival, and nutrient recycling.
+        </p>
+      </article>
+
+      <article class="panel">
+        <h2>Required Food Web Categories</h2>
+        <ul>
+          <li>1 producer</li>
+          <li>2 primary consumers</li>
+          <li>2 secondary consumers</li>
+          <li>1 tertiary consumer</li>
+          <li>1 detritivore</li>
+          <li>1 decomposer</li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <h2>How to Use the Diagram</h2>
+        <p>
+          Move your mouse over an organism image to see basic information. Move your mouse over
+          any line to see the exact predator-prey or nutrient-recycling relationship.
+        </p>
+      </article>
+    </section>
+
+    <section class="diagram-panel">
+      <div class="section-heading">
+        <h2>Interactive Oceanic Zone Diagram</h2>
+        <p>
+          Arrows point in the direction of energy flow, from the organism being eaten toward the
+          organism that receives the energy.
+        </p>
+      </div>
+
+      <div class="food-web" id="foodWeb">
+        <svg class="web-lines" viewBox="0 0 1200 980" preserveAspectRatio="none" aria-label="Oceanic food web connection lines">
+          <defs>
+            <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+              <path d="M0,0 L12,6 L0,12 z" fill="rgba(134,228,255,0.95)"></path>
+            </marker>
+          </defs>
+
+          <path class="line-hit" data-tip="Krill eat phytoplankton, making krill a primary consumer in the oceanic zone." d="M220 810 C 270 740, 280 700, 300 620"></path>
+          <path class="web-link" marker-end="url(#arrowhead)" d="M220 810 C 270 740, 280 700, 300 620"></path>
+
+          <path class="line-hit" data-tip="Zooplankton feed on phytoplankton and pass that energy upward in the food web." d="M310 835 C 420 770, 470 715, 500 635"></path>
+          <path class="web-link" marker-end="url(#arrowhead)" d="M310 835 C 420 770, 470 715, 500 635"></path>
+
+          <path class="line-hit" data-tip="Squid eat krill, placing squid at the secondary consumer level in this simplified model." d="M330 560 C 395 495, 430 450, 460 395"></path>
+          <path class="web-link" marker-end="url(#arrowhead)" d="M330 560 C 395 495, 430 450, 460 395"></path>
+
+          <path class="line-hit" data-tip="Tuna feed on zooplankton and small drifting animals, making tuna a secondary consumer here." d="M560 560 C 640 490, 700 455, 760 395"></path>
+          <path class="web-link" marker-end="url(#arrowhead)" d="M560 560 C 640 490, 700 455, 760 395"></path>
+
+          <path class="line-hit" data-tip="Tuna also feed on krill, which creates another energy pathway in the oceanic food web." d="M340 595 C 470 535, 610 470, 760 410"></path>
+          <path class="web-link" marker-end="url(#arrowhead)" d="M340 595 C 470 535, 610 470, 760 410"></path>
+
+          <path class="line-hit" data-tip="Sharks prey on squid, transferring energy from a secondary consumer to a tertiary consumer." d="M545 340 C 640 250, 720 220, 840 185"></path>
+          <path class="web-link" marker-end="url(#arrowhead)" d="M545 340 C 640 250, 720 220, 840 185"></path>
+
+          <path class="line-hit" data-tip="Sharks prey on tuna and act as the tertiary consumer at the top of this food web." d="M810 340 C 830 285, 850 235, 870 195"></path>
+          <path class="web-link" marker-end="url(#arrowhead)" d="M810 340 C 830 285, 850 235, 870 195"></path>
+
+          <path class="line-hit" data-tip="Dead organic matter is eaten by crabs, which act as detritivores." d="M580 825 C 660 760, 760 720, 875 650"></path>
+          <path class="web-link" marker-end="url(#arrowhead)" d="M580 825 C 660 760, 760 720, 875 650"></path>
+
+          <path class="line-hit" data-tip="Marine bacteria decompose dead organic matter and recycle nutrients into the ecosystem." d="M580 850 C 660 845, 760 845, 870 855"></path>
+          <path class="web-link" marker-end="url(#arrowhead)" d="M580 850 C 660 845, 760 845, 870 855"></path>
+
+          <path class="line-hit" data-tip="Nutrients released by decomposers support future phytoplankton growth, restarting the cycle." d="M875 845 C 760 935, 590 955, 355 905 C 250 885, 185 855, 145 835"></path>
+          <path class="web-link" marker-end="url(#arrowhead)" d="M875 845 C 760 935, 590 955, 355 905 C 250 885, 185 855, 145 835"></path>
+        </svg>
+
+        <article class="node node-phytoplankton organism" style="left:40px; top:720px;"
+          data-tip="Phytoplankton are microscopic producers that use sunlight to make food through photosynthesis. They form the base of many marine food webs.">
+          <img src="images/phytoplankton.svg" alt="Phytoplankton illustration">
+          <h3>Phytoplankton</h3>
+          <span class="role producer">Producer</span>
+          <p>Microscopic photosynthetic life that starts the ocean food web.</p>
+        </article>
+
+        <article class="node node-krill organism" style="left:180px; top:500px;"
+          data-tip="Krill are small crustaceans that eat phytoplankton. They are an important primary consumer in open-ocean ecosystems.">
+          <img src="images/krill.svg" alt="Krill illustration">
+          <h3>Krill</h3>
+          <span class="role primary">Primary Consumer</span>
+          <p>Feeds directly on producers like phytoplankton.</p>
+        </article>
+
+        <article class="node node-zooplankton organism" style="left:400px; top:500px;"
+          data-tip="Zooplankton are tiny drifting animals that graze on phytoplankton and become food for larger consumers.">
+          <img src="images/zooplankton.svg" alt="Zooplankton illustration">
+          <h3>Zooplankton</h3>
+          <span class="role primary">Primary Consumer</span>
+          <p>Animal plankton that pass energy to higher trophic levels.</p>
+        </article>
+
+        <article class="node node-squid organism" style="left:340px; top:240px;"
+          data-tip="Squid are active predators that eat krill and other small marine animals. In this project they are shown as a secondary consumer.">
+          <img src="images/squid.svg" alt="Squid illustration">
+          <h3>Squid</h3>
+          <span class="role secondary">Secondary Consumer</span>
+          <p>Predatory invertebrate that hunts smaller ocean life.</p>
+        </article>
+
+        <article class="node node-tuna organism" style="left:650px; top:240px;"
+          data-tip="Tuna are powerful pelagic fish that feed on small drifting animals and other prey. Here they are represented as a secondary consumer.">
+          <img src="images/tuna.svg" alt="Tuna illustration">
+          <h3>Tuna</h3>
+          <span class="role secondary">Secondary Consumer</span>
+          <p>Fast-swimming predator in the open ocean.</p>
+        </article>
+
+        <article class="node node-shark organism" style="left:860px; top:30px;"
+          data-tip="Sharks sit at the top of this simplified food web and are shown as the tertiary consumer. They feed on squid, tuna, and other large prey.">
+          <img src="images/shark.svg" alt="Shark illustration">
+          <h3>Shark</h3>
+          <span class="role tertiary">Tertiary Consumer</span>
+          <p>Top predator in this simplified oceanic zone model.</p>
+        </article>
+
+        <article class="node node-crab organism" style="left:920px; top:540px;"
+          data-tip="Crabs can act as detritivores by feeding on dead remains and other organic material that sinks through the water.">
+          <img src="images/crab.svg" alt="Crab illustration">
+          <h3>Crab</h3>
+          <span class="role detritivore">Detritivore</span>
+          <p>Scavenges dead organic material in the marine system.</p>
+        </article>
+
+        <article class="node node-bacteria organism" style="left:900px; top:790px;"
+          data-tip="Marine bacteria break down dead matter and release nutrients that can be reused by producers like phytoplankton.">
+          <img src="images/bacteria.svg" alt="Marine bacteria illustration">
+          <h3>Marine Bacteria</h3>
+          <span class="role decomposer">Decomposer</span>
+          <p>Breaks down matter and recycles nutrients.</p>
+        </article>
+
+        <article class="node node-detritus organism" style="left:470px; top:790px; width:240px;"
+          data-tip="Dead organic matter includes remains, waste, and decaying material. It supports both detritivores and decomposers in the ocean.">
+          <img src="images/dead-organic-matter.svg" alt="Dead organic matter illustration">
+          <h3>Dead Organic Matter</h3>
+          <span class="role recycled">Recycled Material</span>
+          <p>Supports scavengers and decomposers in the food web.</p>
+        </article>
+
+        <div class="tooltip" id="tooltip"></div>
+      </div>
+    </section>
+
+    <section class="legend-grid">
+      <div class="legend-item"><strong>Producer:</strong> creates its own food using sunlight.</div>
+      <div class="legend-item"><strong>Primary Consumer:</strong> eats the producer.</div>
+      <div class="legend-item"><strong>Secondary Consumer:</strong> eats primary consumers.</div>
+      <div class="legend-item"><strong>Tertiary Consumer:</strong> eats secondary consumers.</div>
+      <div class="legend-item"><strong>Detritivore:</strong> consumes dead organic matter.</div>
+      <div class="legend-item"><strong>Decomposer:</strong> breaks matter into reusable nutrients.</div>
+    </section>
+
+    <section class="panel final-note">
+      <h2>Submission Note</h2>
+      <p>
+        This version is organized as a GitHub Pages project with separate HTML, CSS, JavaScript,
+        and image files. Because the images are stored locally in the project folder, the page is
+        easier to upload and maintain.
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
