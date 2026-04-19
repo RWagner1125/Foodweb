@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oceanic Zone Food Web | Raymond Wagner</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --deep-blue: #0b1f8a;
+      --royal-blue: #1736c9;
+      --light-blue: #90c7ff;
+      --panel: rgba(255, 255, 255, 0.10);
+      --panel-border: rgba(255, 255, 255, 0.18);
+      --text: #f4f8ff;
+      --soft-text: #d7e6ff;
+      --accent: #7fd4ff;
+      --line: rgba(255, 255, 255, 0.28);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(8, 18, 80, 0.78), rgba(4, 9, 42, 0.90)),
+        url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1600&q=80') center/cover fixed no-repeat;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 500'%3E%3Cg fill='white' fill-opacity='0.08'%3E%3Cpath d='M204 275c31-58 88-97 160-97 104 0 184 68 216 126 18 33 25 68 9 82-14 11-39 2-60-10-22-13-44-30-91-32-44-2-65 9-92 23-31 16-69 36-130 29-45-5-77-25-78-52-1-22 20-41 66-69Z'/%3E%3Cpath d='M838 171c29-30 71-49 122-49 73 0 126 38 164 80 40 44 55 93 30 107-18 10-43-5-62-17-17-10-33-18-58-18-27 0-44 10-63 22-27 17-58 36-105 31-56-7-94-38-94-74 0-27 18-52 66-82Z'/%3E%3Cpath d='M929 323c13-11 29-18 47-18 26 0 47 12 66 31 15 16 23 38 10 45-10 5-20-3-32-10-12-7-23-11-38-11-18 0-31 7-44 14-17 9-35 19-61 15-26-4-42-19-42-36 0-10 5-20 14-30 8-9 23-16 40-18 15-2 26 2 40 18Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      opacity: 1;
+    }
+
+    body::after {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08), transparent 20%),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,0.07), transparent 18%),
+        radial-gradient(circle at 60% 75%, rgba(255,255,255,0.06), transparent 18%);
+      mix-blend-mode: screen;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(1400px, 94%);
+      margin: 0 auto;
+      padding: 30px 0 50px;
+    }
+
+    header {
+      text-align: center;
+      padding: 28px 22px;
+      border: 1px solid var(--panel-border);
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
+    }
+
+    header p {
+      max-width: 950px;
+      margin: 0 auto;
+      line-height: 1.7;
+      color: var(--soft-text);
+      font-size: 1.05rem;
+    }
+
+    .meta {
+      margin-top: 16px;
+      font-size: 0.98rem;
+      color: #eef5ff;
+    }
+
+    .instructions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 18px;
+      padding: 18px;
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .card p, .card li {
+      color: var(--soft-text);
+      line-height: 1.65;
+    }
+
+    .card ul {
+      padding-left: 20px;
+    }
+
+    .diagram-section {
+      margin-top: 8px;
+    }
+
+    .diagram-wrap {
+      position: relative;
+      min-height: 1100px;
+      border-radius: 24px;
+      background: linear-gradient(rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid var(--panel-border);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      padding: 30px;
+    }
+
+    .diagram-title {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .diagram-title h2 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .diagram-title p {
+      color: var(--soft-text);
+      max-width: 900px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .food-web {
+      position: relative;
+      height: 980px;
+      margin-top: 20px;
+      border-radius: 18px;
+    }
+
+    svg.web-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      z-index: 1;
+    }
+
+    .link-line {
+      stroke: rgba(255,255,255,0.28);
+      stroke-width: 3;
+      fill: none;
+      pointer-events: stroke;
+      transition: stroke 0.25s ease, stroke-width 0.25s ease;
+    }
+
+    .line-hit:hover + .link-line,
+    .link-line:hover {
+      stroke: var(--accent);
+      stroke-width: 5;
+    }
+
+    .line-hit {
+      stroke: transparent;
+      stroke-width: 18;
+      fill: none;
+      pointer-events: stroke;
+    }
+
+    .node {
+      position: absolute;
+      width: 180px;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .node .bubble {
+      position: relative;
+      background: rgba(10, 27, 110, 0.72);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .node .bubble:hover {
+      transform: translateY(-6px) scale(1.02);
+      border-color: var(--accent);
+      box-shadow: 0 16px 34px rgba(0,0,0,0.45);
+    }
+
+    .node img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .node h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .node .role {
+      display: inline-block;
+      font-size: 0.82rem;
+      color: #fff;
+      background: rgba(127, 212, 255, 0.18);
+      border: 1px solid rgba(127, 212, 255, 0.35);
+      padding: 4px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .node p {
+      font-size: 0.9rem;
+      color: var(--soft-text);
+      line-height: 1.45;
+    }
+
+    .tooltip {
+      position: absolute;
+      min-width: 220px;
+      max-width: 280px;
+      background: rgba(4, 12, 44, 0.96);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 5;
+    }
+
+    .tooltip.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tooltip strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .legend {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .legend-item {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      padding: 12px;
+      color: var(--soft-text);
+    }
+
+    .sources {
+      margin-top: 24px;
+    }
+
+    .sources a {
+      color: #c9e6ff;
+    }
+
+    .note {
+      margin-top: 14px;
+      color: var(--soft-text);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1180px) {
+      .diagram-wrap {
+        overflow-x: auto;
+      }
+
+      .food-web {
+        width: 1180px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .diagram-wrap {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Oceanic Zone Food Web</h1>
+      <p>
+        This interactive website models a marine food web from the oceanic zone. Hover over each organism card to review its role in the ecosystem, and hover over a connection line to see how energy moves from one organism to another.
+      </p>
+      <div class="meta"><strong>Name:</strong> Raymond L. Wagner &nbsp; | &nbsp; <strong>Date:</strong> April 2026</div>
+    </header>
+
+    <section class="instructions">
+      <div class="card">
+        <h2>Ecosystem Choice</h2>
+        <p>
+          The oceanic zone is the open ocean beyond the coastal shoreline. It contains producers, consumers, detritivores, and decomposers that transfer energy through a connected food web.
+        </p>
+      </div>
+      <div class="card">
+        <h2>Project Categories Included</h2>
+        <ul>
+          <li>2 primary consumers</li>
+          <li>2 secondary consumers</li>
+          <li>1 tertiary consumer</li>
+          <li>Main producer</li>
+          <li>Detritivore</li>
+          <li>Decomposer</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>How to Interact</h2>
+        <p>
+          Hover over each image card for organism details. Hover over the lines between cards to see feeding relationships and the direction of energy transfer in the food web.
+        </p>
+      </div>
+    </section>
+
+    <section class="diagram-section">
+      <div class="diagram-wrap">
+        <div class="diagram-title">
+          <h2>Interactive Food Web Diagram</h2>
+          <p>
+            The arrows in this diagram represent energy flow. Producers capture solar energy, consumers feed at higher trophic levels, and detritivores and decomposers recycle nutrients back into the ecosystem.
+          </p>
+        </div>
+
+        <div class="food-web" id="foodWeb">
+          <svg class="web-lines" viewBox="0 0 1180 980" preserveAspectRatio="none">
+            <defs>
+              <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M0,0 L12,6 L0,12 z" fill="rgba(127,212,255,0.9)"></path>
+              </marker>
+            </defs>
+
+            <!-- phytoplankton to krill -->
+            <path class="line-hit" data-tip="Krill consume phytoplankton, making krill a primary consumer in the oceanic food web." d="M230 820 C 280 740, 295 690, 285 625"></path>
+            <path class="link-line" marker-end="url(#arrow)" d="M230 820 C 280 740, 295 690, 285 625"></path>
+
+            <!-- phytoplankton to zooplankton -->
+            <path class="line-hit" data-tip="Zooplankton feed on phytoplankton and convert producer biomass into animal biomass." d="M360 830 C 430 760, 470 705, 500 635"></path>
+            <path class="link-line" marker-end="url(#arrow)" d="M360 830 C 430 760, 470 705, 500 635"></path>
+
+            <!-- krill to squid -->
+            <path class="line-hit" data-tip="Squid prey on krill, which places squid at a higher trophic level as a secondary consumer." d="M330 560 C 380 500, 410 460, 455 395"></path>
+            <path class="link-line" marker-end="url(#arrow)" d="M330 560 C 380 500, 410 460, 455 395"></path>
+
+            <!-- zooplankton to tuna -->
+            <path class="line-hit" data-tip="Juvenile and small pelagic fish are often represented here by tuna in simplified marine food web models; tuna feed on zooplankton and small organisms at higher levels." d="M560 560 C 610 510, 700 470, 735 405"></path>
+            <path class="link-line" marker-end="url(#arrow)" d="M560 560 C 610 510, 700 470, 735 405"></path>
+
+            <!-- krill to tuna -->
+            <path class="line-hit" data-tip="Tuna also consume krill and other small drifting animals, linking multiple paths in the food web." d="M340 585 C 470 520, 595 475, 730 415"></path>
+            <path class="link-line" marker-end="url(#arrow)" d="M340 585 C 470 520, 595 475, 730 415"></path>
+
+            <!-- squid to shark -->
+            <path class="line-hit" data-tip="Sharks prey on squid, transferring energy from mid-level predators to a tertiary consumer." d="M545 340 C 620 260, 710 220, 812 185"></path>
+            <path class="link-line" marker-end="url(#arrow)" d="M545 340 C 620 260, 710 220, 812 185"></path>
+
+            <!-- tuna to shark -->
+            <path class="line-hit" data-tip="Large sharks feed on tuna, making sharks an apex or tertiary consumer in this simplified oceanic zone model." d="M805 340 C 825 280, 840 240, 855 195"></path>
+            <path class="link-line" marker-end="url(#arrow)" d="M805 340 C 825 280, 840 240, 855 195"></path>
+
+            <!-- dead matter to crab -->
+            <path class="line-hit" data-tip="Crabs act as detritivores by feeding on dead organic matter that sinks through the water column." d="M575 820 C 645 760, 760 725, 860 650"></path>
+            <path class="link-line" marker-end="url(#arrow)" d="M575 820 C 645 760, 760 725, 860 650"></path>
+
+            <!-- dead matter to bacteria -->
+            <path class="line-hit" data-tip="Marine bacteria decompose dead matter and return nutrients to the ecosystem." d="M580 855 C 650 845, 740 850, 845 855"></path>
+            <path class="link-line" marker-end="url(#arrow)" d="M580 855 C 650 845, 740 850, 845 855"></path>
+
+            <!-- bacteria to phytoplankton nutrients -->
+            <path class="line-hit" data-tip="Decomposition recycles nutrients that support future phytoplankton growth, completing the nutrient cycle." d="M860 840 C 780 910, 600 950, 350 900 C 230 880, 175 855, 155 840"></path>
+            <path class="link-line" marker-end="url(#arrow)" d="M860 840 C 780 910, 600 950, 350 900 C 230 880, 175 855, 155 840"></path>
+          </svg>
+
+          <div class="node" style="left: 60px; top: 690px;">
+            <div class="bubble organism" data-tip="Phytoplankton are microscopic marine producers that use sunlight and photosynthesis to create food. They form the base of many oceanic food webs.">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Diatomeas_Haeckel.jpg/640px-Diatomeas_Haeckel.jpg" alt="Phytoplankton" />
+              <h3>Phytoplankton</h3>
+              <div class="role">Producer</div>
+              <p>Microscopic photosynthetic organisms that form the base of the web.</p>
+            </div>
+          </div>
+
+          <div class="node" style="left: 210px; top: 500px;">
+            <div class="bubble organism" data-tip="Krill are small crustaceans that eat phytoplankton. They are a major primary consumer in ocean ecosystems and are eaten by many larger animals.">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Antarctic_krill.jpg/640px-Antarctic_krill.jpg" alt="Krill" />
+              <h3>Krill</h3>
+              <div class="role">Primary Consumer</div>
+              <p>Small crustaceans that feed directly on producers like phytoplankton.</p>
+            </div>
+          </div>
+
+          <div class="node" style="left: 430px; top: 500px;">
+            <div class="bubble organism" data-tip="Zooplankton are drifting animals that consume phytoplankton and pass energy to larger fish and invertebrates.">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Zooplankton.jpg/640px-Zooplankton.jpg" alt="Zooplankton" />
+              <h3>Zooplankton</h3>
+              <div class="role">Primary Consumer</div>
+              <p>Floating animal plankton that graze on phytoplankton.</p>
+            </div>
+          </div>
+
+          <div class="node" style="left: 390px; top: 245px;">
+            <div class="bubble organism" data-tip="Squid are active predators that eat krill, small fish, and other small marine animals. In this web they function as a secondary consumer.">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Caribbean_reef_squid.jpg/640px-Caribbean_reef_squid.jpg" alt="Squid" />
+              <h3>Squid</h3>
+              <div class="role">Secondary Consumer</div>
+              <p>Predatory invertebrates that feed on smaller ocean animals.</p>
+            </div>
+          </div>
+
+          <div class="node" style="left: 700px; top: 250px;">
+            <div class="bubble organism" data-tip="Tuna are fast-swimming predators that consume zooplankton, krill, and small fish. They are shown here as a secondary consumer.">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Atlantic_bluefin_tuna.jpg/640px-Atlantic_bluefin_tuna.jpg" alt="Tuna" />
+              <h3>Tuna</h3>
+              <div class="role">Secondary Consumer</div>
+              <p>Powerful pelagic fish that feed on smaller prey in open water.</p>
+            </div>
+          </div>
+
+          <div class="node" style="left: 790px; top: 40px;">
+            <div class="bubble organism" data-tip="Sharks serve as tertiary consumers in this simplified food web. They prey on squid, tuna, and other marine animals at lower trophic levels.">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/White_shark.jpg/640px-White_shark.jpg" alt="Shark" />
+              <h3>Shark</h3>
+              <div class="role">Tertiary Consumer</div>
+              <p>A top predator that feeds on large fish and cephalopods.</p>
+            </div>
+          </div>
+
+          <div class="node" style="left: 845px; top: 540px;">
+            <div class="bubble organism" data-tip="Crabs can act as detritivores by scavenging dead plant and animal matter that settles in the marine environment.">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Callinectes_sapidus_Maryland.jpg/640px-Callinectes_sapidus_Maryland.jpg" alt="Crab" />
+              <h3>Crab</h3>
+              <div class="role">Detritivore</div>
+              <p>Scavenges and consumes dead organic material.</p>
+            </div>
+          </div>
+
+          <div class="node" style="left: 830px; top: 760px;">
+            <div class="bubble organism" data-tip="Marine bacteria and fungi break down dead matter into simpler nutrients. These nutrients can reenter the food web and support new producer growth.">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Bacteria_in_a_petroleum_oil_sample.jpg/640px-Bacteria_in_a_petroleum_oil_sample.jpg" alt="Marine bacteria" />
+              <h3>Marine Bacteria</h3>
+              <div class="role">Decomposer</div>
+              <p>Breaks down remains and recycles nutrients back into the system.</p>
+            </div>
+          </div>
+
+          <div class="node" style="left: 485px; top: 760px; width: 210px;">
+            <div class="bubble organism" data-tip="Dead organic matter includes sinking waste, dead plankton, and animal remains. It supports detritivores and decomposers in the oceanic zone.">
+              <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="Dead organic matter concept image" />
+              <h3>Dead Organic Matter</h3>
+              <div class="role">Recycled Material</div>
+              <p>Waste and remains that feed detritivores and decomposers.</p>
+            </div>
+          </div>
+
+          <div class="tooltip" id="tooltip"></div>
+        </div>
+
+        <div class="legend">
+          <div class="legend-item"><strong>Producer:</strong> makes its own food with sunlight.</div>
+          <div class="legend-item"><strong>Primary Consumer:</strong> eats the producer.</div>
+          <div class="legend-item"><strong>Secondary Consumer:</strong> eats primary consumers.</div>
+          <div class="legend-item"><strong>Tertiary Consumer:</strong> feeds at the top of this food web.</div>
+          <div class="legend-item"><strong>Detritivore:</strong> eats dead organic matter.</div>
+          <div class="legend-item"><strong>Decomposer:</strong> breaks matter down into nutrients.</div>
+        </div>
+
+        <div class="sources card sources">
+          <h2>Image Credit Note</h2>
+          <p>
+            This version uses online placeholder images so the website can be previewed immediately. For final classroom submission, replace any image if your instructor wants only approved or fully cited sources, and add a formal references section if required.
+          </p>
+          <p class="note">
+            Suggested next step for GitHub Pages: download the images into an <code>images</code> folder and update the <code>src</code> paths so your project does not rely on external image links.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const tooltip = document.getElementById('tooltip');
+    const hoverTargets = document.querySelectorAll('[data-tip]');
+
+    function showTooltip(event) {
+      const text = event.currentTarget.getAttribute('data-tip');
+      tooltip.innerHTML = '<strong>Food Web Detail</strong>' + text;
+      tooltip.classList.add('show');
+      moveTooltip(event);
+    }
+
+    function moveTooltip(event) {
+      const pad = 18;
+      let x = event.pageX + pad;
+      let y = event.pageY + pad;
+      const maxX = window.scrollX + window.innerWidth - tooltip.offsetWidth - 20;
+      const maxY = window.scrollY + window.innerHeight - tooltip.offsetHeight - 20;
+      if (x > maxX) x = event.pageX - tooltip.offsetWidth - 20;
+      if (y > maxY) y = event.pageY - tooltip.offsetHeight - 20;
+      tooltip.style.left = x + 'px';
+      tooltip.style.top = y + 'px';
+    }
+
+    function hideTooltip() {
+      tooltip.classList.remove('show');
+    }
+
+    hoverTargets.forEach(target => {
+      target.addEventListener('mouseenter', showTooltip);
+      target.addEventListener('mousemove', moveTooltip);
+      target.addEventListener('mouseleave', hideTooltip);
+    });
+  </script>
+</body>
+</html>
